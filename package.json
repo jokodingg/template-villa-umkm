@@ -11,7 +11,9 @@
     "typecheck": "tsc --noEmit",
     "validate-config": "tsx scripts/validate-config.ts",
     "db:push": "drizzle-kit push",
-    "db:generate": "drizzle-kit generate"
+    "db:generate": "drizzle-kit generate",
+    "e2e": "playwright test",
+    "prebuild": "npm run validate-config"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.0",
