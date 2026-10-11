@@ -75,3 +75,30 @@ p {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* Fade-in on scroll (components/ui/Reveal.tsx). Content stays visible without JS. */
+.reveal {
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+.reveal[data-hidden] {
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+/*
+ * Hero CTA notch: the white tab that cuts into the hero card's bottom-left corner.
+ * Each .notch-corner draws a concave curve so the card looks rounded around the tab.
+ */
+.notch-corner {
+  position: absolute;
+  width: var(--radius-card);
+  height: var(--radius-card);
+  background: radial-gradient(
+    circle at 100% 0%,
+    transparent calc(var(--radius-card) - 0.5px),
+    var(--color-bg) var(--radius-card)
+  );
+  pointer-events: none;
+}
