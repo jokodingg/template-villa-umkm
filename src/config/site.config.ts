@@ -210,6 +210,16 @@ export const siteConfig = {
       guests: "Jumlah tamu 1–{capacity} untuk villa ini.",
       notes: "Catatan maksimal 1000 karakter.",
     },
+    email: {
+      ownerSubject: "Request booking baru {code}: {room}",
+      ownerIntro: "Ada request booking baru dari website. Cek ketersediaan lalu hubungi tamu.",
+      guestSubject: "Request booking {code} sudah kami terima",
+      guestIntro:
+        "Halo {name}, terima kasih. Kami sedang cek ketersediaan dan akan menghubungi kamu lewat WhatsApp dalam 1 jam.",
+      codeLabel: "Kode booking",
+      chatGuest: "Chat tamu via WhatsApp",
+      guestFooter: "Ada pertanyaan? Balas email ini atau chat kami di WhatsApp.",
+    },
     gallery: { close: "Tutup", next: "Foto berikutnya", prev: "Foto sebelumnya", more: "Lihat Foto Lain" },
     testimonials: { heading: "Kata Tamu" },
     location: { heading: "Lokasi" },

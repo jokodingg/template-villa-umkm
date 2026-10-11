@@ -86,6 +86,16 @@ const copySchema = z.object({
     guests: text,
     notes: text,
   }),
+  /** `{code}`, `{room}` and `{name}` are filled in per booking. */
+  email: z.object({
+    ownerSubject: text,
+    ownerIntro: text,
+    guestSubject: text,
+    guestIntro: text,
+    codeLabel: text,
+    chatGuest: text,
+    guestFooter: text,
+  }),
   gallery: z.object({ close: text, next: text, prev: text, more: text }),
   testimonials: z.object({ heading: text }),
   location: z.object({ heading: text }),
