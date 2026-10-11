@@ -73,6 +73,19 @@ const copySchema = z.object({
     errorGeneric: text,
     whatsappFallback: text,
   }),
+  validation: z.object({
+    name: text,
+    email: text,
+    phone: text,
+    room: text,
+    date: text,
+    checkInPast: text,
+    /** `{minNights}` is replaced with `booking.minNights`. */
+    minNights: text,
+    /** `{capacity}` is replaced with the chosen room's capacity. */
+    guests: text,
+    notes: text,
+  }),
   gallery: z.object({ close: text, next: text, prev: text, more: text }),
   testimonials: z.object({ heading: text }),
   location: z.object({ heading: text }),
