@@ -2,19 +2,24 @@
 
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
 
-type BookingSelection = { roomId: string | null; selectRoom: (id: string) => void };
+type BookingSelection = {
+  roomId: string | null;
+  /** Increments on every selection, so picking the same room again still re-syncs the form. */
+  nonce: number;
+  selectRoom: (id: string) => void;
+};
 
 const BookingSelectionContext = createContext<BookingSelection | null>(null);
 
 export function BookingSelectionProvider({ children }: { children: ReactNode }) {
-  const [roomId, setRoomId] = useState<string | null>(null);
+  const [selection, setSelection] = useState<{ roomId: string | null; nonce: number }>({ roomId: null, nonce: 0 });
 
   const selectRoom = useCallback((id: string) => {
-    setRoomId(id);
+    setSelection((prev) => ({ roomId: id, nonce: prev.nonce + 1 }));
     document.getElementById("booking")?.scrollIntoView({ block: "start" });
   }, []);
 
-  const value = useMemo(() => ({ roomId, selectRoom }), [roomId, selectRoom]);
+  const value = useMemo(() => ({ ...selection, selectRoom }), [selection, selectRoom]);
   return <BookingSelectionContext.Provider value={value}>{children}</BookingSelectionContext.Provider>;
 }
 
