@@ -119,7 +119,7 @@ export const siteConfigSchema = z
     about: z.object({
       heading: text,
       body: text,
-      image: imagePath,
+      image: imagePath.optional(),
       partners: z.array(text).default([]),
     }),
     rooms: z.array(roomSchema).min(1),

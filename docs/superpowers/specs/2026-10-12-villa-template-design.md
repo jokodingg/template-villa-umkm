@@ -77,7 +77,7 @@ Field utama:
 | `nav` | Daftar `{ label, href }` |
 | `hero` | `title` (array baris), `subtitle`, `image`, `ctaPrimary`, `ctaSecondary`, `footnote` |
 | `stats` | Daftar `{ value, label }` (maksimal 4) |
-| `about` | `heading`, `body`, `image`, `partners` (opsional, daftar nama platform yang ditampilkan sebagai teks, mis. "Traveloka") |
+| `about` | `heading`, `body`, `image` (opsional; layout Apex Arc tidak memakainya), `partners` (opsional, daftar nama platform yang ditampilkan sebagai teks, mis. "Traveloka") |
 | `rooms` | Daftar `{ id, name, description, pricePerNight, capacity, images, amenities }` |
 | `amenities` | Daftar `{ icon, label }`; `icon` adalah nama ikon `lucide-react` |
 | `gallery` | `heading`, `body`, `items`: daftar `{ src, alt, caption? }`, `moreHref?` (tombol "lihat lagi") |

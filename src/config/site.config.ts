@@ -48,7 +48,6 @@ export const siteConfig = {
   about: {
     heading: "Tentang Arunika",
     body: "Kami keluarga Bali yang membangun Arunika di lahan warisan seluas 40 are. Setiap villa menghadap lembah, jauh dari jalan raya, sehingga pagi hari yang terdengar hanya suara sungai dan burung.",
-    image: "/images/about.jpg",
     partners: ["Traveloka", "Tiket.com", "Booking.com", "Airbnb"],
   },
 

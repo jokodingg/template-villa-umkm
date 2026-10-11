@@ -1,18 +1,24 @@
 import type { ComponentType, ReactNode } from "react";
 import type { Config, SectionKey } from "@/config/schema";
+import { About } from "./About";
+import { Amenities } from "./Amenities";
+import { Gallery } from "./Gallery";
 import { Hero } from "./Hero";
+import { Location } from "./Location";
+import { Rooms } from "./Rooms";
+import { Testimonials } from "./Testimonials";
 import type { SectionProps } from "./types";
 
 const Empty: ComponentType<SectionProps> = () => null;
 
 export const SECTION_COMPONENTS: Record<SectionKey, ComponentType<SectionProps>> = {
   hero: Hero,
-  about: Empty,
-  rooms: Empty,
-  amenities: Empty,
-  gallery: Empty,
-  testimonials: Empty,
-  location: Empty,
+  about: About,
+  rooms: Rooms,
+  amenities: Amenities,
+  gallery: Gallery,
+  testimonials: Testimonials,
+  location: Location,
   booking: Empty,
 };
 
