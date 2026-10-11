@@ -1,1 +1,77 @@
 @import "tailwindcss";
+
+/*
+ * Brand tokens come from site.config.ts via inline CSS vars on <html> (see lib/theme.ts).
+ * Derived tones are mixed from foreground/background so a new palette needs no CSS edits.
+ * Assumes a dark primary on a light background: text on primary uses the background colour.
+ */
+@theme inline {
+  --color-primary: var(--brand-primary);
+  --color-on-primary: var(--brand-bg);
+  --color-accent: var(--brand-accent);
+  --color-bg: var(--brand-bg);
+  --color-fg: var(--brand-fg);
+  --color-muted: color-mix(in oklab, var(--brand-fg) 60%, var(--brand-bg));
+  --color-line: color-mix(in oklab, var(--brand-fg) 12%, var(--brand-bg));
+  --color-surface: color-mix(in oklab, var(--brand-fg) 4%, var(--brand-bg));
+
+  --radius-brand: var(--brand-radius);
+  --radius-card: calc(var(--brand-radius) * 1.5);
+  --radius-pill: calc(var(--brand-radius) * 4);
+
+  --font-heading: var(--brand-font-heading), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--brand-font-body), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Hide the scrollbar on horizontal carousels while keeping them scrollable. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
