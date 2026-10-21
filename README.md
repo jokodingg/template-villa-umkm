@@ -79,7 +79,7 @@ Jika `DATABASE_URL` atau `RESEND_API_KEY` tidak ada, form booking menampilkan pe
 | `npm run validate-config` | Cek config dan keberadaan file gambar. Juga jalan otomatis sebelum `npm run build`. |
 | `npm test` | Unit dan integration test (PGlite, tanpa jaringan) |
 | `npm run typecheck` / `npm run lint` | TypeScript dan ESLint |
-| `npm run e2e` | Playwright terhadap Neon dan Resend asli. Butuh `.env.local` dan `npx playwright install chromium`. Tidak dijalankan di CI. |
+| `npm run e2e` | Playwright terhadap Neon dan Resend asli. Butuh `.env.local` dan `npx playwright install chromium`. Jalankan manual. |
 | `npm run db:generate` / `npm run db:push` | Buat migrasi / terapkan schema ke Neon |
 
 ## Biaya per klien
